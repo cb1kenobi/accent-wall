@@ -1,0 +1,48 @@
+name: Deploy
+
+# Builds the site here, then publishes the result as a single commit on the
+# `deploy` branch. Coolify watches that branch and only has to copy files.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+        env:
+          # Only has to parse; the real value is set in Coolify at runtime.
+          DATABASE_URL: postgresql://build:build@localhost/build
+      - name: Publish to the deploy branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp -r .next/standalone deploy/app
+          cp -r .next/static deploy/app/.next/static
+          mkdir -p deploy/app/public
+          cp -r public/. deploy/app/public/
+          cd deploy
+          git init -q -b deploy
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -qm "Deploy ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" deploy
