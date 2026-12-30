@@ -1,0 +1,46 @@
+{
+  "node": {
+    "40c691f0f8229c4aba582263017747026e73473af5": {
+      "workers": {
+        "app/page": {
+          "moduleId": 28441,
+          "async": false
+        }
+      },
+      "filename": "src/actions/designs.ts",
+      "exportedName": "saveDesignAction"
+    },
+    "00973cca222994ff1c87ebd7aadee36e65dedab482": {
+      "workers": {
+        "app/page": {
+          "moduleId": 28441,
+          "async": false
+        }
+      },
+      "filename": "src/actions/designs.ts",
+      "exportedName": "getDesignsAction"
+    },
+    "4080f08d725b1dd8b190d79c85e370d8ef719b8b4b": {
+      "workers": {
+        "app/page": {
+          "moduleId": 28441,
+          "async": false
+        }
+      },
+      "filename": "src/actions/designs.ts",
+      "exportedName": "loadDesignAction"
+    },
+    "40251c63042e6ef2cb44d71766ae51b749258e8850": {
+      "workers": {
+        "app/page": {
+          "moduleId": 28441,
+          "async": false
+        }
+      },
+      "filename": "src/actions/designs.ts",
+      "exportedName": "deleteDesignAction"
+    }
+  },
+  "edge": {},
+  "encryptionKey": "LJDEZ4leSUmMzBTzq1P7YnhysnGnWhiaGtZRvU+C2ds="
+}
